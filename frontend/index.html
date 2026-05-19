@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Fitness Application</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div id = "main-page" class = "page active-page">
+            <header class = "top-buttons">
+                <div class = "left-buttons">
+                    <button class = "section-button" onclick = "changePage('records-page')">Рекорды</button>
+                    <button class = "section-button" onclick = "changePage('constructor-page')">Конструктор тренировок</button>
+                </div>
+                <div class = "right-buttons">
+                    <button class = "section-button" onclick = "changePage('favorites-page')">Избранное</button>
+                    <button class = "section-button" onclick = "changePage('auth-page')">Вход</button>
+                </div>
+            </header>
+
+            <main class = "anatomical-map">
+                <h1>Анатомическая карта</h1>
+                <p>Нажмите на мышцу для отображения упражнений</p>
+
+                <div class = "map-processing">
+                    <img src = "map.png" alt = "Мышцы человека" class = "map-image">
+                </div>
+            </main>
+
+            <footer class = "bottom-buttons">
+                <div class = "left-buttons">
+
+                </div>
+
+                <div class = "right-buttons">
+                    <button class = "section-button" onclick="changePage('help-page')">Помощь</button>
+                </div>
+            </footer>
+        </div>
+
+        <div id = "favorites-page" class = "page">
+            <header class = "top-buttons">
+                <div class = "left-buttons">
+                    <button class = "section-button" onclick = "changePage('records-page')">Рекорды</button>
+                    <button class = "section-button" onclick = "changePage('constructor-page')">Конструктор тренировок</button>
+                </div>
+                <div class = "right-buttons">
+                    <button class = "section-button-active">Избранное</button>
+                    <button class = "section-button" onclick = "changePage('auth-page')">Вход</button>
+                </div>
+            </header>
+
+            <main class = "favorites-content">
+                <h1>Избранное</h1>
+
+                <div class = "choice-buttons">
+                    <button class = "category-button" onclick = "changePage('favorite-exercises-page')">
+                        <span class="favorites-title">УПРАЖНЕНИЯ</span>
+                    </button>
+
+                    <button class = "category-button" onclick = "changePage('favorite-workouts-page')">
+                        <span class="favorites-title">ТРЕНИРОВКИ</span>
+                    </button>
+                </div>
+            </main>
+
+            <footer class = "bottom-buttons">
+                <button class = "section-button" onclick = "changePage('main-page')">На главную</button>
+                <button class = "section-button" onclick="changePage('help-page')">Помощь</button>
+            </footer>
+        </div>
+
+        <div id = "auth-page" class = "page">
+            <header class = "top-buttons">
+                <div class = "left-buttons">
+                    <button class = "section-button" onclick = "changePage('records-page')">Рекорды</button>
+                    <button class = "section-button" onclick = "changePage('constructor-page')">Конструктор тренировок</button>
+                </div>
+                <div class = "right-buttons">
+                    <button class = "section-button" onclick="changePage('favorites-page')">Избранное</button>
+                    <button class = "section-button-active">Вход</button>
+                </div>
+            </header>
+
+            <main class = "auth-content">
+                <h1>Аутентификация</h1>
+
+                <div class = "auth-operation">
+                    <input type="text" placeholder="Логин" class="auth-input">
+                    <input type="password" placeholder="Пароль" class="auth-input">
+
+                    <div class = "auth-buttons">
+                        <button id = "login-button" class = "section-button">Войти</button>
+                        <button id = "register-button" class = "section-button">Зарегистрироваться</button>
+                    </div>
+                </div>
+            </main>
+
+            <footer class = "bottom-buttons">
+                <button class = "section-button" onclick = "changePage('main-page')">На главную</button>
+                <button class = "section-button" onclick="changePage('help-page')">Помощь</button>
+            </footer>
+        </div>
+
+        <div id = "records-page" class = "page">
+            <header class = "top-buttons">
+                <div class = "left-buttons">
+                    <button class = "section-button-active">Рекорды</button>
+                    <button class = "section-button" onclick="changePage('constructor-page')">Конструктор тренировок</button>
+                </div>
+                <div class = "right-buttons">
+                    <button class = "section-button" onclick="changePage('favorites-page')">Избранное</button>
+                    <button class = "section-button" onclick="changePage('auth-page')">Вход</button>
+                </div>
+            </header>
+
+            <main class = "records-content">
+                <h1>Рекорды</h1>
+
+                <div class = "table-info">
+                    <table class = "records-table">
+                        <thead>
+                            <tr>
+                                <th>Упражнение</th>
+                                <th>Рекорд</th>
+                                <th>Пользователь</th>
+                            </tr>
+                        </thead>
+                        <tbody id = "records-body">
+
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class = "set-record">
+                    <h2>Установить новый рекорд</h2>
+
+                    <input type = "text" placeholder = "Название упражнения" class = "auth-input">
+                    <input type = "text" placeholder = "Ваш результат" class = "auth-input">
+
+                    <button class = "section-button" onclick = "setNewRecord()">Зафиксировать результат</button>
+                </div>
+            </main>
+
+            <footer class="bottom-buttons">
+                <button class="section-button" onclick="changePage('main-page')">На главную</button>
+                <button class="section-button" onclick="changePage('help-page')">Помощь</button>
+            </footer>
+        </div>
+
+        <div id = "constructor-page" class = "page">
+            <header class = "top-buttons">
+                <div class = "left-buttons">
+                    <button class = "section-button" onclick="changePage('records-page')">Рекорды</button>
+                    <button class = "section-button-active">Конструктор тренировок</button>
+                </div>
+                <div class = "right-buttons">
+                    <button class = "section-button" onclick="changePage('favorites-page')">Избранное</button>
+                    <button class = "section-button" onclick="changePage('auth-page')">Вход</button>
+                </div>
+            </header>
+
+            <main class = "records-content">
+                <h1>Конструктор тренировок</h1>
+
+                <input type = "text" placeholder = "НАЗВАНИЕ ТРЕНИРОВКИ" class = "auth-input">
+
+                <div class = "table-info">
+                    <table class = "records-table">
+                        <thead>
+                            <tr>
+                                <th>Упражнение</th>
+                                <th>Количество подходов</th>
+                                <th>Количество повторений</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                        </tbody>
+                    </table>
+                </div>
+
+                <button class="add-button" onclick="openExList(null)">+</button>
+
+                <input type = "file" id = "import-file" accept = ".json" style = "display: none;" onchange = "importWorkout(this)">
+                <button class = "section-button" onclick = "document.getElementById('import-file').click()">ИМПОРТИРОВАТЬ</button>
+
+                <button class="section-button" onclick = "saveWorkout()">ДОБАВИТЬ В ИЗБРАННОЕ</button>
+            </main>
+
+            <footer class="bottom-buttons">
+                <button class="section-button" onclick="changePage('main-page')">На главную</button>
+                <button class="section-button" onclick="changePage('help-page')">Помощь</button>
+            </footer>
+        </div>
+
+        <div id = "exercises-page" class = "page">
+            <header class = "top-buttons">
+                <div class = "left-buttons">
+                    <button class = "section-button" onclick = "changePage('records-page')">Рекорды</button>
+                    <button class = "section-button" onclick = "changePage('constructor-page')">Конструктор тренировок</button>
+                </div>
+                <div class = "right-buttons">
+                    <button class = "section-button" onclick = "changePage('favorites-page')">Избранное</button>
+                    <button class = "section-button" onclick = "changePage('auth-page')">Вход</button>
+                </div>
+            </header>
+
+            <main class = "exercises-content">
+                <h1>УПРАЖНЕНИЯ НА МЫШЦУ</h1>
+
+                <div class = "exercises-list">
+                    <button class = "exercise-button" onclick = "changePage('technique-page')">Первое упражнение</button>
+                    <button class = "exercise-button" onclick = "changePage('technique-page')">Второе упражнение</button>
+                </div>
+            </main>
+
+            <footer class = "bottom-buttons">
+                <button class = "section-button" onclick = "changePage('main-page')">На главную</button>
+                <button class = "section-button" onclick="changePage('help-page')">Помощь</button>
+            </footer>
+        </div>
+
+        <div id = "technique-page" class = "page">
+            <header class = "top-buttons">
+                <div class = "left-buttons">
+                    <button class = "section-button" onclick = "changePage('records-page')">Рекорды</button>
+                    <button class = "section-button" onclick = "changePage('constructor-page')">Конструктор тренировок</button>
+                </div>
+                <div class = "right-buttons">
+                    <button class = "section-button" onclick = "changePage('favorites-page')">Избранное</button>
+                    <button class = "section-button" onclick = "changePage('auth-page')">Вход</button>
+                </div>
+            </header>
+
+            <main class = "technique-content">
+                <h1>УПРАЖНЕНИЕ</h1>
+
+                <div class = "exercise-technique">
+                    <h2>ТЕХНИКА ВЫПОЛНЕНИЯ</h2>
+
+                    <p>
+                        1. Начать с этого. <br>
+                        2. Сделать это. <br>
+                        3. Закончить этим.
+                    </p>
+                </div>
+
+                <button class="section-button" onclick="makeAsFavorite()">ДОБАВИТЬ В ИЗБРАННОЕ</button>
+            </main>
+
+            <footer class = "bottom-buttons">
+                <div class = "left-buttons">
+                    <button class = "section-button" onclick = "changePage('exercises-page')">Назад</button>
+                    <button class = "section-button" onclick = "changePage('main-page')">На главную</button>
+                </div>
+
+                <div class = "right-buttons">
+                    <button class = "section-button" onclick="changePage('help-page')">Помощь</button>
+                </div>
+            </footer>
+        </div>
+
+        <div id = "favorite-exercises-page" class = "page">
+            <header class = "top-buttons">
+                <div class = "left-buttons">
+                    <button class = "section-button" onclick = "changePage('records-page')">Рекорды</button>
+                    <button class = "section-button" onclick = "changePage('constructor-page')">Конструктор тренировок</button>
+                </div>
+                <div class = "right-buttons">
+                    <button class = "section-button-active">Избранное</button>
+                    <button class = "section-button" onclick = "changePage('auth-page')">Вход</button>
+                </div>
+            </header>
+
+            <main class = "records-content">
+                <h1>ИЗБРАННЫЕ УПРАЖНЕНИЯ</h1>
+
+                <div class = "table-info">
+                    <table class = "records-table">
+                        <thead>
+                            <tr>
+                                <th>УПРАЖНЕНИЕ</th>
+                                <th>КОММЕНТАРИЙ</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                        </tbody>
+                    </table>
+                </div>
+            </main>
+
+            <footer class = "bottom-buttons">
+                <div class = "left-buttons">
+                    <button class = "section-button" onclick = "changePage('favorites-page')">Назад</button>
+                    <button class = "section-button" onclick = "changePage('main-page')">На главную</button>
+                </div>
+
+                <div class = "right-buttons">
+                    <button class = "section-button" onclick="changePage('help-page')">Помощь</button>
+                </div>
+            </footer>
+        </div>
+
+        <div id = "favorite-workouts-page" class = "page">
+            <header class = "top-buttons">
+                <div class = "left-buttons">
+                    <button class = "section-button" onclick = "changePage('records-page')">Рекорды</button>
+                    <button class = "section-button" onclick = "changePage('constructor-page')">Конструктор тренировок</button>
+                </div>
+                <div class = "right-buttons">
+                    <button class = "section-button-active">Избранное</button>
+                    <button class = "section-button" onclick = "changePage('auth-page')">Вход</button>
+                </div>
+            </header>
+
+            <main class = "records-content">
+                <h1>ИЗБРАННЫЕ ТРЕНИРОВКИ</h1>
+
+                <div class = "table-info">
+                    <table class = "records-table">
+                        <thead>
+                            <tr>
+                                <th>ТРЕНИРОВКА</th>
+                                <th>КОММЕНТАРИЙ</th>
+                                <th></th>
+                                <th></th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                        </tbody>
+                    </table>
+                </div>
+            </main>
+
+            <footer class = "bottom-buttons">
+                <div class = "left-buttons">
+                    <button class = "section-button" onclick = "changePage('favorites-page')">Назад</button>
+                    <button class = "section-button" onclick = "changePage('main-page')">На главную</button>
+                </div>
+
+                <div class = "right-buttons">
+                    <button class = "section-button" onclick="changePage('help-page')">Помощь</button>
+                </div>
+            </footer>
+        </div>
+
+        <div id = "ex-window" class = "window-page">
+            <div class = "window-content">
+                <h2>Список упражнений</h2>
+
+                <div class = "window-list">
+
+                </div>
+
+                <button class = "section-button" onclick = "closeWindow()">Отмена</button>
+            </div>
+        </div>
+
+        <div id = "help-page" class = "page">
+            <header class = "top-buttons">
+                <div class = "left-buttons">
+                    <button class = "section-button" onclick = "changePage('records-page')">Рекорды</button>
+                    <button class = "section-button" onclick = "changePage('constructor-page')">Конструктор тренировок</button>
+                </div>
+                <div class = "right-buttons">
+                    <button class = "section-button" onclick = "changePage('favorites-page')">Избранное</button>
+                    <button class = "section-button" onclick = "changePage('auth-page')">Вход</button>
+                </div>
+            </header>
+
+            <main class = "records-content">
+                <h1>Помощь</h1>
+
+                <div class = "set-record">
+                    <h2>Заполните форму ниже для получения обратной связи</h2>
+
+                    <input type = "text" id = "name-problem" placeholder = "Как к Вам обращаться?" class = "auth-input">
+
+                    <input type = "email" id="email-problem" placeholder = "Адрес электронной почты" class = "auth-input">
+
+                    <textarea id = "message-problem" placeholder = "Опишите Вашу проблему" class = "auth-input"></textarea>
+
+                    <button class = "section-button" onclick = "sendProblem()">Отправить</button>
+                </div>
+
+                <div style = "margin-top: 150px; color: #FFFFFF;">
+                    <h2>Контактные данные</h2>
+
+                    <p>Электронная почта: proskurakov_egor@mail.ru</p>
+
+                    <p>Номер телефона: +79024753554</p>
+                </div>
+            </main>
+
+            <footer class="bottom-buttons">
+                <button class="section-button" onclick="changePage('main-page')">На главную</button>
+                <button class="section-button-active">Помощь</button>
+            </footer>
+        </div>
+        
+        <script src="script.js"></script>
+    </body>
+</html>

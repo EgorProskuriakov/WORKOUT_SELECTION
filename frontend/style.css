@@ -1,0 +1,344 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #FFFFFF;
+    background-color: #23003b;
+    min-height: 100vh;
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+    position: relative;
+}
+
+.active-page {
+    display: block;
+}
+
+.top-buttons {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 200;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 10px;
+}
+
+.left-buttons, .right-buttons {
+    display: flex;
+    gap: 10px
+}
+
+.bottom-buttons {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 10px;
+    z-index: 100;
+}
+
+main {
+    padding-top: 50px;
+    padding-bottom: 50px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 30px;
+    color: #FFFFFF;
+    text-transform: uppercase;
+}
+
+p {
+    color: #c4c4c4;
+}
+
+.map-processing {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+}
+
+.map-image {
+    width: 100%;
+    max-width: 700px;
+    height: auto;
+    display: block;
+}
+
+button {
+    padding: 10px 15px;
+    border-radius: 4px;
+    border: none;
+    font-weight: 550;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.section-button {
+    color: #FFFFFF;
+    background-color: #4B0082;
+}
+
+.section-button:hover {
+    background-color: #36005c;
+}
+
+.section-button-active {
+    color: #FFFFFF;
+    background-color: #36005c;
+    cursor: default
+}
+
+.choice-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 100px;
+}
+
+.favorites-title {
+    pointer-events: none;
+}
+
+.category-button {
+    background-color: #4B0082;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 4px;
+    width: 300px;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 10px;
+    font-size: 25px;
+    font-weight: 550;
+    text-transform: uppercase;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.category-button:hover {
+    background-color: #36005c;
+    transform: scale(1.1);
+}
+
+.auth-operation {
+    text-align: center;
+    padding-top: 70px;
+}
+
+.auth-input {
+    display: block;
+    border-radius: 4px;
+    color: #FFFFFF;
+    font-size: 18px;
+    background-color: #36005c;
+    padding: 5px;
+    margin: 15px auto;
+    width: 250px;
+    border: #4B0082;
+}
+
+.auth-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.table-info {
+    overflow-x: auto;
+    border: #4B0082;
+    margin-top: 20px;
+}
+
+.records-content {
+    margin: 0 auto;
+    max-width: 800px;
+}
+
+.records-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #23003b;
+    border: 1px solid #4B0082;
+    overflow: hidden;
+}
+
+.records-table th, .records-table td {
+    text-align: center;
+    border: 1px solid #4B0082;
+    padding: 10px 10px;
+    color: #FFFFFF;
+}
+
+.records-table th {
+    text-transform: uppercase;
+    font-size: 18px;
+    background-color: #36005c;
+}
+
+.set-record h2 {
+    font-size: 24px;
+    color: #FFFFFF;
+}
+
+.edit-button {
+    background-color: transparent;
+    color: #FFFFFF;
+    border: 1px solid #4B0082;
+    border-radius: 4px;
+    display: inline-block;
+    align-items: center;
+    justify-content: center;
+    margin-top: 10px;
+    font-size: 12px;
+    transition: transform 0.3s;
+}
+
+.edit-button:hover {
+    transform: scale(1.1);
+}
+
+.add-button {
+    background-color: transparent;
+    color: #FFFFFF;
+    border: 1px solid #4B0082;
+    border-radius: 50%;
+    display: block;
+    margin: 10px auto;
+    margin-bottom: 50px;
+    font-size: 20px;
+    transition: transform 0.3s;
+}
+
+.add-button:hover {
+    transform: scale(1.1);
+}
+
+.muscle-button {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #2d004b8a;
+    border: 1px solid #FFFFFF;
+    color: #FFFFFF;
+    cursor: pointer;
+    display: flex;
+    z-index: 10;
+}
+
+.exercise-button {
+    background-color: #4B0082;
+    color: #FFFFFF;
+    border: none;
+    display: block;
+    margin: 10px auto;
+    font-size: 20px;
+    max-width: 500px;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.exercise-button:hover {
+    background-color: #36005c;
+    transform: scale(1.03);
+}
+
+.exercise-technique {
+    margin-bottom: 20px;
+    line-height: 1.5;
+    text-align: left;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.exercise-technique h2 {
+    font-size: 24px;
+    color: #FFFFFF;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.exercise-technique p {
+    color: #FFFFFF;
+    background-color: #1d0030;
+    border: 1px solid #4B0082;
+    padding: 5px;
+}
+
+.window-page {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    background-color: #00000098;
+}
+
+.window-content {
+    background-color: #23003b;
+    border: 1px solid #4B0082;
+    padding: 20px;
+    border-radius: 4px;
+    max-width: 500px;
+    text-align: center;
+}
+
+.window-content h2 {
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.window-list {
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    max-height: 300px;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.window-button {
+    background-color: transparent;
+    color: #FFFFFF;
+    border: 1px solid #4B0082;
+    border-radius: 4px;
+    transition: background 0.3s;
+    font-size: 16px;
+    text-align: left;
+}
+
+.window-button:hover {
+    background-color: #4B0082;
+}
+
+.workout-link {
+    color: #FFFFFF;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.workout-link:hover {
+    text-decoration: underline;
+}
